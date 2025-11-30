@@ -2,11 +2,9 @@ package com.example.terraintime.screens
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -15,7 +13,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.ArrowBack // ✅ CORRIGÉ
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -39,14 +37,14 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import com.example.terraintime.R
+import com.example.terraintime.navigation.Screens
 
-// ⭐ VARIABLE NULLABLE - L'ID peut être null si non fourni
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun TerrainDetailsScreen(navController: NavController, terrainId: String?) {
 
-    // ⭐ EXEMPLE VARIABLE NULLABLE - Gestion du terrainId qui peut être null
-    val currentTerrainId = terrainId ?: "inconnu" // Valeur par défaut si null
+    // Gestion du terrainId qui peut être null
+    val currentTerrainId = terrainId ?: "inconnu"
 
     Scaffold(
         topBar = {
@@ -59,7 +57,10 @@ fun TerrainDetailsScreen(navController: NavController, terrainId: String?) {
                 },
                 navigationIcon = {
                     IconButton(onClick = { navController.popBackStack() }) {
-                        Icon(Icons.Default.ArrowBack, contentDescription = "Retour")
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.ArrowBack, // ✅ CORRIGÉ
+                            contentDescription = "Retour"
+                        )
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
@@ -69,7 +70,7 @@ fun TerrainDetailsScreen(navController: NavController, terrainId: String?) {
                 )
             )
         },
-        containerColor = Color.White, // ⭐ AJOUT DU FOND BLANC POUR LE SCAFFOLD
+        containerColor = Color.White,
         bottomBar = {
             Box(
                 modifier = Modifier
@@ -78,8 +79,8 @@ fun TerrainDetailsScreen(navController: NavController, terrainId: String?) {
             ) {
                 Button(
                     onClick = {
-                        // Navigation vers réservation
-                        navController.navigate("${com.example.terraintime.navigation.Screens.BookingSummary.route}?terrainId=$currentTerrainId")
+                        // Navigation vers réservation - VÉRIFIEZ que Screens.BookingSummary existe
+                        navController.navigate("${Screens.BookingSummary.route}/$currentTerrainId")
                     },
                     colors = ButtonDefaults.buttonColors(
                         containerColor = Color(0xFF2196F3),
@@ -101,14 +102,14 @@ fun TerrainDetailsScreen(navController: NavController, terrainId: String?) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .background(Color.White) // ⭐ AJOUT DU FOND BLANC
+                .background(Color.White)
                 .padding(paddingValues)
                 .verticalScroll(rememberScrollState())
         ) {
             // Image du terrain
             Image(
                 painter = painterResource(id = R.drawable.foot),
-                contentDescription = "Stade du Parc - Terrain 1",
+                contentDescription = "Terrain de football",
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(200.dp)
@@ -132,7 +133,8 @@ fun TerrainDetailsScreen(navController: NavController, terrainId: String?) {
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(bottom = 16.dp),
-                    elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+                    elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+                    colors = CardDefaults.cardColors(containerColor = Color.White)
                 ) {
                     Column(
                         modifier = Modifier.padding(16.dp)
@@ -146,7 +148,13 @@ fun TerrainDetailsScreen(navController: NavController, terrainId: String?) {
                             text = "Capacité : 22 joueurs (11 vs 11)",
                             style = MaterialTheme.typography.bodyMedium,
                             fontWeight = FontWeight.Medium,
-                            color = Color(0xFF2196F3)
+                            color = Color(0xFF2196F3),
+                            modifier = Modifier.padding(bottom = 8.dp)
+                        )
+                        Text(
+                            text = "Type : Football",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = Color.Gray
                         )
                     }
                 }
@@ -167,7 +175,7 @@ fun TerrainDetailsScreen(navController: NavController, terrainId: String?) {
 
                 // Créneaux horaires
                 Text(
-                    text = "Créneaux horaires",
+                    text = "Créneaux disponibles",
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                     modifier = Modifier.padding(bottom = 12.dp)
@@ -182,15 +190,18 @@ fun TerrainDetailsScreen(navController: NavController, terrainId: String?) {
                     "Dimanche, 10h-12h"
                 )
 
-                // ⭐ ITERATEUR - Boucle sur les créneaux horaires
-                timeSlots.forEach { timeSlot ->
+                // Itération sur les créneaux horaires
+                timeSlots.forEachIndexed { index, timeSlot ->
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier.padding(vertical = 4.dp)
+                        modifier = Modifier
+                            .padding(vertical = 4.dp)
+                            .fillMaxWidth()
                     ) {
                         Box(
                             modifier = Modifier
-                                .size(16.dp)
+                                .size(8.dp)
+                                .background(Color(0xFF2196F3))
                                 .padding(end = 12.dp)
                         )
                         Text(

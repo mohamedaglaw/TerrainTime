@@ -19,7 +19,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -35,11 +34,8 @@ fun WelcomeScreen(navController: NavController) {
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color.White) // ⭐ FOND BLANC
+            .background(Color.White)
     ) {
-        // SUPPRIME l'image de fond et l'overlay sombre
-
-        // Contenu
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -56,32 +52,32 @@ fun WelcomeScreen(navController: NavController) {
                     .padding(bottom = 16.dp)
             )
 
-            // Titre - CHANGE EN NOIR
+            // Titre
             Text(
                 text = "TerrainTime",
                 style = MaterialTheme.typography.headlineLarge,
-                color = Color.Black, // ⭐ CHANGÉ EN NOIR
+                color = Color.Black,
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier.padding(bottom = 8.dp)
             )
 
-            // Sous-titre - CHANGE EN NOIR
+            // Sous-titre
             Text(
                 text = "Réservez vos terrains en toute simplicité",
                 style = MaterialTheme.typography.bodyLarge,
-                color = Color.Black, // ⭐ CHANGÉ EN NOIR
+                color = Color.Black,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.padding(bottom = 40.dp)
             )
 
-            // Bouton Commencer - CHANGE COULEURS
+            // Bouton Commencer
             Button(
                 onClick = {
                     navController.navigate(Screens.Signup.route)
                 },
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = Color(0xFF2196F3), // ⭐ BLEU
-                    contentColor = Color.White // ⭐ TEXTE BLANC
+                    containerColor = Color(0xFF2196F3),
+                    contentColor = Color.White
                 ),
                 modifier = Modifier
                     .fillMaxWidth()
@@ -94,7 +90,7 @@ fun WelcomeScreen(navController: NavController) {
                 )
             }
 
-            // Lien "Se connecter" - CHANGE EN BLEU
+            // Lien "Se connecter"
             TextButton(
                 onClick = {
                     navController.navigate(Screens.Login.route)
@@ -102,7 +98,7 @@ fun WelcomeScreen(navController: NavController) {
             ) {
                 Text(
                     text = "Se connecter",
-                    color = Color(0xFF2196F3), // ⭐ CHANGÉ EN BLEU
+                    color = Color(0xFF2196F3),
                     style = MaterialTheme.typography.bodyMedium
                 )
             }

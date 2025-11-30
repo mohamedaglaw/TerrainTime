@@ -16,13 +16,13 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.Divider
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -41,8 +41,9 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import com.example.terraintime.R
+import com.example.terraintime.navigation.Screens
 
-// ⭐ MODÈLE DE DONNÉES POUR LES RÉSERVATIONS
+// Modèle de données pour les réservations
 data class ReservationItem(
     val id: String,
     val name: String,
@@ -57,31 +58,31 @@ data class ReservationItem(
 @Composable
 fun BookingSummaryScreen(navController: NavController) {
 
-    // ⭐ ITERATEUR - Liste des réservations
+    // Liste des réservations
     val reservationItems = listOf(
         ReservationItem(
             id = "1",
-            name = "Soccer Field A",
-            date = "Sat, Oct 26",
-            time = "10:00 AM - 12:00 PM",
+            name = "Terrain Central - Football",
+            date = "Sam, 26 Oct",
+            time = "10:00 - 12:00",
             price = 80.00,
-            duration = "2 hours",
-            imageRes = R.drawable.foot1
+            duration = "2 heures",
+            imageRes = R.drawable.terrain1
         ),
         ReservationItem(
             id = "2",
-            name = "Tennis Court 2",
-            date = "Sun, Oct 27",
-            time = "3:00 PM - 4:00 PM",
+            name = "Court de Tennis Sud",
+            date = "Dim, 27 Oct",
+            time = "15:00 - 16:00",
             price = 45.00,
-            duration = "1 hour",
-            imageRes = R.drawable.tennis1
+            duration = "1 heure",
+            imageRes = R.drawable.terrain3
         )
     )
 
-    // ⭐ CALCUL DU TOTAL - Variables pour les calculs
+    // Calcul du total
     val subtotal = reservationItems.sumOf { it.price }
-    val taxes = subtotal * 0.10 // 10% de taxes
+    val taxes = subtotal * 0.10
     val total = subtotal + taxes
 
     Scaffold(
@@ -89,13 +90,16 @@ fun BookingSummaryScreen(navController: NavController) {
             TopAppBar(
                 title = {
                     Text(
-                        text = "Booking Summary",
+                        text = "Résumé de Réservation",
                         fontWeight = FontWeight.Bold
                     )
                 },
                 navigationIcon = {
                     IconButton(onClick = { navController.popBackStack() }) {
-                        Icon(Icons.Default.ArrowBack, contentDescription = "Retour")
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = "Retour"
+                        )
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
@@ -105,7 +109,7 @@ fun BookingSummaryScreen(navController: NavController) {
                 )
             )
         },
-        containerColor = Color.White, // ⭐ AJOUT DU FOND BLANC POUR LE SCAFFOLD
+        containerColor = Color.White,
         bottomBar = {
             Box(
                 modifier = Modifier
@@ -115,9 +119,8 @@ fun BookingSummaryScreen(navController: NavController) {
                 Button(
                     onClick = {
                         // TODO: Confirmation de réservation
-                        // Navigation vers écran de confirmation
-                        navController.navigate(com.example.terraintime.navigation.Screens.TerrainList.route) {
-                            popUpTo(com.example.terraintime.navigation.Screens.TerrainList.route) {
+                        navController.navigate(Screens.TerrainList.route) {
+                            popUpTo(Screens.TerrainList.route) {
                                 inclusive = true
                             }
                         }
@@ -142,19 +145,19 @@ fun BookingSummaryScreen(navController: NavController) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .background(Color.White) // ⭐ AJOUT DU FOND BLANC
+                .background(Color.White)
                 .padding(paddingValues)
                 .verticalScroll(rememberScrollState())
         ) {
             // En-tête du panier
             Text(
-                text = "My Cart (${reservationItems.size} items)",
+                text = "Mon Panier (${reservationItems.size} réservations)",
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier.padding(16.dp)
             )
 
-            // ⭐ ITERATEUR - Liste des réservations
+            // Liste des réservations
             reservationItems.forEach { item ->
                 ReservationItemCard(item = item)
                 Spacer(modifier = Modifier.height(8.dp))
@@ -167,18 +170,19 @@ fun BookingSummaryScreen(navController: NavController) {
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(16.dp),
-                elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
+                elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
+                colors = CardDefaults.cardColors(containerColor = Color.White)
             ) {
                 Column(
                     modifier = Modifier.padding(16.dp)
                 ) {
-                    // Subtotal
+                    // Sous-total
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
                         Text(
-                            text = "Subtotal",
+                            text = "Sous-total",
                             style = MaterialTheme.typography.bodyMedium,
                             color = Color.Gray
                         )
@@ -197,7 +201,7 @@ fun BookingSummaryScreen(navController: NavController) {
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
                         Text(
-                            text = "Taxes",
+                            text = "Taxes (10%)",
                             style = MaterialTheme.typography.bodyMedium,
                             color = Color.Gray
                         )
@@ -209,7 +213,12 @@ fun BookingSummaryScreen(navController: NavController) {
                     }
 
                     Spacer(modifier = Modifier.height(8.dp))
-                    Divider()
+
+                    // ✅ DIVIDER CORRIGÉ - Maintenant HorizontalDivider
+                    HorizontalDivider(
+                        color = Color.Gray.copy(alpha = 0.3f),
+                        thickness = 1.dp
+                    )
 
                     Spacer(modifier = Modifier.height(8.dp))
 
@@ -232,6 +241,9 @@ fun BookingSummaryScreen(navController: NavController) {
                     }
                 }
             }
+
+            // Espace en bas
+            Spacer(modifier = Modifier.height(80.dp))
         }
     }
 }
@@ -242,7 +254,8 @@ fun ReservationItemCard(item: ReservationItem) {
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp),
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+        colors = CardDefaults.cardColors(containerColor = Color.White)
     ) {
         Row(
             modifier = Modifier.padding(16.dp),
@@ -251,9 +264,8 @@ fun ReservationItemCard(item: ReservationItem) {
             // Image du terrain
             Image(
                 painter = painterResource(id = item.imageRes),
-                contentDescription = item.name,
-                modifier = Modifier
-                    .size(60.dp)
+                contentDescription = "Image de ${item.name}",
+                modifier = Modifier.size(60.dp)
             )
 
             Spacer(modifier = Modifier.width(16.dp))
@@ -265,7 +277,8 @@ fun ReservationItemCard(item: ReservationItem) {
                 Text(
                     text = item.name,
                     style = MaterialTheme.typography.bodyLarge,
-                    fontWeight = FontWeight.Bold
+                    fontWeight = FontWeight.Bold,
+                    color = Color.Black
                 )
                 Text(
                     text = "${item.date} • ${item.time}",
@@ -299,5 +312,23 @@ fun ReservationItemCard(item: ReservationItem) {
 fun BookingSummaryScreenPreview() {
     MaterialTheme {
         BookingSummaryScreen(navController = rememberNavController())
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun ReservationItemCardPreview() {
+    MaterialTheme {
+        ReservationItemCard(
+            item = ReservationItem(
+                id = "1",
+                name = "Terrain Central - Football",
+                date = "Sam, 26 Oct",
+                time = "10:00 - 12:00",
+                price = 80.00,
+                duration = "2 heures",
+                imageRes = R.drawable.terrain1
+            )
+        )
     }
 }

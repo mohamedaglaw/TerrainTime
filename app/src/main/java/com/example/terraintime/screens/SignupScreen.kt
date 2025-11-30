@@ -29,6 +29,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
+import com.example.terraintime.navigation.Screens
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -39,12 +40,12 @@ fun SignupScreen(navController: NavController) {
     val emailState = remember { mutableStateOf("") }
     val passwordState = remember { mutableStateOf("") }
     val confirmPasswordState = remember { mutableStateOf("") }
-    val errorMessage = remember { mutableStateOf<String?>(null) } // ⭐ NULLABLE
+    val errorMessage = remember { mutableStateOf<String?>(null) }
 
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color.White) // ⭐ AJOUT DU FOND BLANC EXPLICITE
+            .background(Color.White)
             .padding(24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
@@ -99,7 +100,7 @@ fun SignupScreen(navController: NavController) {
         OutlinedTextField(
             value = confirmPasswordState.value,
             onValueChange = { confirmPasswordState.value = it },
-            label = { Text("Confirmation du mot de passe") },
+            label = { Text("Confirmer le mot de passe") },
             visualTransformation = PasswordVisualTransformation(),
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
             modifier = Modifier
@@ -111,16 +112,23 @@ fun SignupScreen(navController: NavController) {
         // Bouton Créer un compte
         Button(
             onClick = {
-                // ⭐ EXEMPLE UTILISATION VARIABLE NULLABLE
-                if (fullNameState.value.isBlank() || emailState.value.isBlank() ||
-                    passwordState.value.isBlank() || confirmPasswordState.value.isBlank()) {
-                    errorMessage.value = "Veuillez remplir tous les champs"
-                } else if (passwordState.value != confirmPasswordState.value) {
-                    errorMessage.value = "Les mots de passe ne correspondent pas"
-                } else {
-                    errorMessage.value = null // Réinitialiser à null si succès
-                    // Navigation vers la liste des terrains après inscription
-                    navController.navigate(com.example.terraintime.navigation.Screens.TerrainList.route)
+                // Validation des champs
+                when {
+                    fullNameState.value.isBlank() || emailState.value.isBlank() ||
+                            passwordState.value.isBlank() || confirmPasswordState.value.isBlank() -> {
+                        errorMessage.value = "Veuillez remplir tous les champs"
+                    }
+                    passwordState.value != confirmPasswordState.value -> {
+                        errorMessage.value = "Les mots de passe ne correspondent pas"
+                    }
+                    passwordState.value.length < 6 -> {
+                        errorMessage.value = "Le mot de passe doit contenir au moins 6 caractères"
+                    }
+                    else -> {
+                        errorMessage.value = null
+                        // TODO: Ajouter l'appel à l'API d'inscription ici
+                        navController.navigate(Screens.TerrainList.route)
+                    }
                 }
             },
             colors = ButtonDefaults.buttonColors(
@@ -138,12 +146,15 @@ fun SignupScreen(navController: NavController) {
             )
         }
 
-        // Message d'erreur (s'affiche seulement si errorMessage n'est pas null)
+        // Message d'erreur
         errorMessage.value?.let { message ->
             Text(
                 text = message,
                 color = Color.Red,
-                modifier = Modifier.padding(top = 8.dp)
+                modifier = Modifier
+                    .padding(top = 16.dp)
+                    .fillMaxWidth(),
+                textAlign = androidx.compose.ui.text.style.TextAlign.Center
             )
         }
 
@@ -152,7 +163,7 @@ fun SignupScreen(navController: NavController) {
         // Lien vers connexion
         TextButton(
             onClick = {
-                navController.navigate(com.example.terraintime.navigation.Screens.Login.route)
+                navController.navigate(Screens.Login.route)
             }
         ) {
             Text(

@@ -46,30 +46,30 @@ fun LoginScreen(navController: NavController) {
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color.White) // ⭐ AJOUT DU FOND BLANC
+            .background(Color.White)
             .padding(24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        // Logo
+        // Logo - CORRIGÉ : utilisation du même logo que WelcomeScreen
         Image(
-            painter = painterResource(id = R.drawable.logo2),
-            contentDescription = "Logo TerrainConnect",
+            painter = painterResource(id = R.drawable.logo_terraintime),
+            contentDescription = "Logo TerrainTime",
             modifier = Modifier
                 .size(120.dp)
                 .padding(bottom = 32.dp)
         )
 
-        // Titre
+        // Titre - CORRIGÉ : cohérence avec le nom de l'app
         Text(
-            text = "TerrainConnect",
+            text = "TerrainTime",
             style = MaterialTheme.typography.headlineMedium,
             color = Color.Black,
             fontWeight = FontWeight.Bold,
             modifier = Modifier.padding(bottom = 40.dp)
         )
 
-        // Champ Email
+        // Champ Email - CORRIGÉ : KeyboardOptions complet
         OutlinedTextField(
             value = emailState.value,
             onValueChange = { emailState.value = it },
@@ -81,7 +81,7 @@ fun LoginScreen(navController: NavController) {
             singleLine = true
         )
 
-        // Champ Mot de passe
+        // Champ Mot de passe - CORRIGÉ : KeyboardOptions complet
         OutlinedTextField(
             value = passwordState.value,
             onValueChange = { passwordState.value = it },
@@ -90,26 +90,16 @@ fun LoginScreen(navController: NavController) {
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(bottom = 8.dp),
+                .padding(bottom = 16.dp),
             singleLine = true
         )
 
-        // Premier lien "Mot de passe oublié ?"
+        // Lien "Mot de passe oublié ?" - CORRIGÉ : un seul lien
         TextButton(
-            onClick = { /* TODO */ },
-            modifier = Modifier
-                .fillMaxWidth()
-        ) {
-            Text(
-                text = "Mot de passe oublié ?",
-                color = Color(0xFF2196F3),
-                textAlign = TextAlign.Start
-            )
-        }
-
-        // Deuxième lien "Mot de passe oublié ?"
-        TextButton(
-            onClick = { /* TODO */ },
+            onClick = {
+                // TODO: Implémenter la navigation vers "mot de passe oublié"
+                // navController.navigate(Screens.ForgotPassword.route)
+            },
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(bottom = 24.dp)
@@ -117,13 +107,16 @@ fun LoginScreen(navController: NavController) {
             Text(
                 text = "Mot de passe oublié ?",
                 color = Color(0xFF2196F3),
-                textAlign = TextAlign.Start
+                textAlign = TextAlign.Start,
+                modifier = Modifier.fillMaxWidth()
             )
         }
 
         // Bouton Se connecter
         Button(
             onClick = {
+                // TODO: Ajouter la logique de connexion ici
+                // avant la navigation
                 navController.navigate(Screens.TerrainList.route)
             },
             colors = ButtonDefaults.buttonColors(
