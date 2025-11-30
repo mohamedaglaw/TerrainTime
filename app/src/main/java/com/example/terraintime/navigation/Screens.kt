@@ -7,4 +7,6 @@ sealed class Screens(val route: String) {
     object TerrainList : Screens("terrain_list")
     object TerrainDetails : Screens("terrain_details")
     object BookingSummary : Screens("booking_summary")
+
+    object Profile : Screens("profile")
 }
